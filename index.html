@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hoffman Real Estate Property LLC — residential rental properties in Connecticut and New York.">
+  <meta name="theme-color" content="#102d43">
+  <title>Hoffman Real Estate Property LLC</title>
+  <style>
+    :root {
+      --navy: #102d43;
+      --navy-deep: #0d293d;
+      --gold: #b99552;
+      --ink: #102d43;
+      --white: #fff;
+      --soft: #f8f8f7;
+      --line: #d9d9d6;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--white); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    .header {
+      height: 116px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(24px, 3.2vw, 58px); background: #fff; position: relative; z-index: 5;
+      border-bottom: 1px solid rgba(16,45,67,.08);
+    }
+    .brand { display: flex; align-items: center; min-width: 0; gap: 24px; }
+    .brand-mark { width: 148px; height: 74px; flex: 0 0 auto; display: block; }
+    .brand-divider { width: 1px; height: 70px; background: #b9b9b5; }
+    .brand-name { font-family: var(--serif); color: var(--navy); font-size: clamp(22px, 2.25vw, 38px); letter-spacing: -.035em; white-space: nowrap; }
+    .nav { display: flex; align-items: center; gap: clamp(22px, 3vw, 52px); height: 100%; margin-left: 30px; }
+    .nav a { font-family: var(--serif); font-size: clamp(16px, 1.45vw, 24px); padding: 12px 2px 13px; position: relative; white-space: nowrap; }
+    .nav a:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform .2s ease; }
+    .nav a:hover:after, .nav a.active:after { transform: scaleX(1); }
+    .hero {
+      min-height: 632px; height: min(72vh, 720px); position: relative; overflow: hidden;
+      background: var(--navy);
+      display: flex; align-items: center;
+    }
+    .hero-photo {
+      position: absolute; inset: 0 0 0 22%;
+      background-image: url("house-hero.png");
+      background-size: cover; background-position: center 53%;
+    }
+    .hero:before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 25%, rgba(16,45,67,.96) 34%, rgba(16,45,67,.72) 43%, rgba(16,45,67,.15) 61%, rgba(16,45,67,0) 76%);
+    }
+    .hero-content { position: relative; z-index: 2; color: #fff; padding: 40px 0 40px clamp(42px, 4.7vw, 82px); max-width: 670px; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 4.2vw, 72px); line-height: 1.03; letter-spacing: -.025em; margin: 0 0 31px; }
+    .gold-rule { width: 76px; height: 7px; background: var(--gold); margin: 0 0 27px 3px; }
+    .hero-subtitle { font-family: var(--serif); font-size: clamp(23px, 2.15vw, 36px); line-height: 1.25; margin: 0 0 19px; }
+    .hero-region { font-family: var(--serif); font-size: clamp(20px, 1.85vw, 31px); margin: 0 0 39px; }
+    .contact-button {
+      display: inline-flex; align-items: center; gap: 17px; padding: 17px 28px;
+      min-width: 262px; justify-content: center; color: #fff; background: var(--gold);
+      border: 1px solid #c9a765; border-radius: 3px; font-family: var(--serif); font-size: 22px;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .contact-button:hover { background: #a98442; transform: translateY(-1px); }
+    .contact-button svg { width: 22px; height: 22px; }
+    .feature-strip {
+      min-height: 148px; display: grid; grid-template-columns: repeat(3, 1fr);
+      align-items: center; padding: 20px clamp(24px, 7vw, 120px); background: #fff;
+    }
+    .feature { display: flex; align-items: center; justify-content: center; gap: 28px; min-height: 74px; }
+    .feature + .feature { border-left: 1px solid #cfcfcb; }
+    .feature-icon { width: 54px; height: 54px; color: var(--gold); flex: 0 0 auto; }
+    .feature-label { font-family: var(--serif); color: var(--navy); font-size: clamp(18px, 1.65vw, 27px); white-space: nowrap; }
+    .contact-section { padding: 72px 24px 78px; text-align: center; background: #f6f7f6; }
+    .contact-section h2 { font-family: var(--serif); font-weight: 400; font-size: 36px; margin: 0 0 14px; }
+    .contact-section p { color: #596873; font-size: 15px; line-height: 1.7; margin: 0; }
+    footer { padding: 24px clamp(24px, 5vw, 80px); background: var(--navy-deep); color: #d9e0e3; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 11px; letter-spacing: .06em; }
+    @media (max-width: 980px) {
+      .header { height: auto; min-height: 100px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; gap: 12px; }
+      .brand-mark { width: 105px; height: 58px; }
+      .brand { gap: 14px; }
+      .brand-divider { height: 54px; }
+      .nav { margin-left: auto; gap: 22px; }
+      .hero { min-height: 570px; }
+      .hero-photo { left: 13%; }
+      .hero:before { background: linear-gradient(90deg, var(--navy) 0%, rgba(16,45,67,.97) 31%, rgba(16,45,67,.78) 49%, rgba(16,45,67,.08) 83%); }
+      .feature-strip { padding-left: 22px; padding-right: 22px; }
+      .feature { gap: 15px; }
+    }
+    @media (max-width: 650px) {
+      .header { justify-content: center; }
+      .brand { width: 100%; justify-content: center; }
+      .brand-mark { width: 76px; height: 46px; }
+      .brand-divider { height: 42px; }
+      .brand-name { font-size: clamp(18px, 5vw, 24px); white-space: normal; line-height: 1.08; }
+      .nav { width: 100%; justify-content: center; margin: 0; gap: clamp(20px, 7vw, 38px); }
+      .nav a { font-size: 17px; }
+      .hero { height: 610px; min-height: 610px; align-items: flex-end; }
+      .hero-photo { inset: 0; background-position: 57% center; }
+      .hero:before { background: linear-gradient(0deg, rgba(16,45,67,.99) 0%, rgba(16,45,67,.92) 42%, rgba(16,45,67,.18) 100%); }
+      .hero-content { padding: 0 28px 48px; }
+      h1 { font-size: clamp(42px, 11vw, 58px); margin-bottom: 22px; }
+      .gold-rule { margin-bottom: 19px; }
+      .hero-subtitle { font-size: 24px; }
+      .hero-region { font-size: 21px; margin-bottom: 26px; }
+      .contact-button { min-width: 220px; padding: 14px 20px; font-size: 20px; }
+      .feature-strip { grid-template-columns: 1fr; padding: 10px 28px; }
+      .feature { justify-content: flex-start; padding: 22px 8px; min-height: 82px; }
+      .feature + .feature { border-left: 0; border-top: 1px solid #d8d8d4; }
+      .feature-icon { width: 43px; height: 43px; }
+      .feature-label { font-size: 22px; }
+      .contact-section { padding: 56px 24px; }
+      .contact-section h2 { font-size: 30px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="home">
+    <a class="brand" href="#home" aria-label="Hoffman Real Estate Property LLC home">
+      <svg class="brand-mark" viewBox="0 0 180 88" role="img" aria-label="Hoffman house logo">
+        <path d="M8 66 L90 8 L171 66" fill="none" stroke="#102d43" stroke-width="5.5" stroke-linecap="square"/>
+        <path d="M8 66 Q90 47 171 66" fill="none" stroke="#b99552" stroke-width="4"/>
+        <rect x="79" y="39" width="10" height="10" fill="#b99552"/>
+        <rect x="94" y="39" width="10" height="10" fill="#b99552"/>
+        <rect x="79" y="54" width="10" height="10" fill="#b99552"/>
+        <rect x="94" y="54" width="10" height="10" fill="#b99552"/>
+      </svg>
+      <span class="brand-divider"></span>
+      <span class="brand-name">Hoffman Real Estate Property LLC</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#locations">Locations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Hoffman Real Estate Property LLC">
+      <div class="hero-photo" role="img" aria-label="Blue-gray New England colonial-style detached house with white trim and landscaped front lawn"></div>
+      <div class="hero-content">
+        <h1>Hoffman Real Estate<br>Property LLC</h1>
+        <div class="gold-rule"></div>
+        <p class="hero-subtitle">Residential Rental Properties</p>
+        <p class="hero-region">Connecticut &amp; New York</p>
+        <a class="contact-button" href="#contact">
+          Contact Us
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="feature-strip" id="about" aria-label="Company highlights">
+      <div class="feature">
+        <svg class="feature-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M7 29L32 8l25 21M14 25v30h36V25M26 55V38h12v17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="feature-label">Property Ownership</span>
+      </div>
+      <div class="feature">
+        <svg class="feature-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 19L32 7l24 12-24 12L8 19Z M8 32l24 12 24-12 M8 45l24 12 24-12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="feature-label">Residential Rentals</span>
+      </div>
+      <div class="feature" id="locations">
+        <svg class="feature-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 57s19-20 19-34a19 19 0 1 0-38 0c0 14 19 34 19 34Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="32" cy="23" r="6.5" stroke="currentColor" stroke-width="2.6"/>
+        </svg>
+        <span class="feature-label">CT &amp; NY</span>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <h2>Contact Hoffman Real Estate Property LLC</h2>
+      <p>For residential rental inquiries in Connecticut and New York.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Hoffman Real Estate Property LLC. All rights reserved.</span>
+    <span>Residential Rental Properties · Connecticut &amp; New York</span>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
